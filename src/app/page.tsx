@@ -5,9 +5,7 @@ import Container from '@/components/ui/Container';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import Section from '@/components/ui/Section';
 import { SpotlightCard } from '@/components/ui/SpotlightCard';
-import { TextScramble } from '@/components/ui/TextScramble';
 import { motion } from 'framer-motion';
-import style from 'styled-jsx/style';
 
 export default function Home() {
   return (
@@ -36,17 +34,32 @@ export default function Home() {
 
             <div style={{ minHeight: '180px', marginBottom: '2rem' }}> {/* Container to prevent layout shift */}
               <h1 className="gradient-text" style={{ fontSize: 'clamp(3.5rem, 7vw, 6rem)', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-0.03em' }}>
-                <TextScramble delay={0.2} speed={0.4}>
+                <motion.span
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  style={{ display: 'inline-block' }}
+                >
                   Find Powerful
-                </TextScramble>
+                </motion.span>
                 <br />
-                <TextScramble delay={1.5} speed={0.4}>
+                <motion.span
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.4 }}
+                  style={{ display: 'inline-block' }}
+                >
                   Micro Influencers
-                </TextScramble>
+                </motion.span>
                 <br />
-                <TextScramble delay={2.8} speed={0.4}>
+                <motion.span
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.7 }}
+                  style={{ display: 'inline-block' }}
+                >
                   to Grow Your Brand.
-                </TextScramble>
+                </motion.span>
               </h1>
             </div>
 
@@ -309,7 +322,15 @@ export default function Home() {
           {/* Text Scramble Reprise for Footer */}
           <div style={{ marginBottom: '2rem' }}>
             <h2 className="gradient-text" style={{ fontSize: 'clamp(3rem, 5vw, 4rem)' }}>
-              <TextScramble delay={0.2} speed={0.5}>Ready to go viral?</TextScramble>
+              <motion.span
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                style={{ display: 'inline-block' }}
+              >
+                Ready to go viral?
+              </motion.span>
             </h2>
           </div>
 
