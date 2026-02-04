@@ -7,7 +7,8 @@
     "build": "next build",
     "postbuild": "next-sitemap",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy": "./upload_to_s3.sh"
   },
   "dependencies": {
     "framer-motion": "^12.31.0",
