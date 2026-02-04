@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import Button from '../ui/Button';
 import Container from '../ui/Container';
@@ -9,7 +10,16 @@ export default function Header() {
             <Container>
                 <nav className={styles.nav}>
                     <Link href="/" className={styles.logo}>
-                        Trendly AI
+                        <div style={{ position: 'relative', width: '120px', height: '40px' }}>
+                            <Image
+                                src="/logo.avif"
+                                alt="Trendly AI"
+                                fill
+                                style={{ objectFit: 'contain', objectPosition: 'left' }}
+                                priority
+                                unoptimized
+                            />
+                        </div>
                     </Link>
                     <div className={styles.links}>
                         <Link href="/" className={styles.link}>Home</Link>

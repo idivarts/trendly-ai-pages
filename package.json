@@ -10,6 +10,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "framer-motion": "^12.31.0",
     "gray-matter": "^4.0.3",
     "next": "16.1.6",
     "next-mdx-remote": "^5.0.0",

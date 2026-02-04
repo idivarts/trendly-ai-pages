@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import Container from '../ui/Container';
 import styles from './Footer.module.css';
@@ -8,7 +9,15 @@ export default function Footer() {
             <Container>
                 <div className={styles.content}>
                     <div className={styles.column}>
-                        <h3>Trendly AI</h3>
+                        <div style={{ position: 'relative', width: '100px', height: '30px', marginBottom: '1rem' }}>
+                            <Image
+                                src="/logo.avif"
+                                alt="Trendly AI"
+                                fill
+                                style={{ objectFit: 'contain', objectPosition: 'left' }}
+                                unoptimized
+                            />
+                        </div>
                         <p style={{ color: 'var(--secondary)', fontSize: '0.95rem' }}>
                             Your source for AI trends and insights.
                         </p>
