@@ -17,8 +17,8 @@ export default function Footer() {
                         <h3>Links</h3>
                         <ul>
                             <li><Link href="/">Home</Link></li>
-                            <li><Link href="/blog">Blog</Link></li>
-                            <li><Link href="/about">About</Link></li>
+                            <li><Link href="/blogs">Blog</Link></li>
+                            <li><Link href="/about-us">About</Link></li>
                         </ul>
                     </div>
                     <div className={styles.column}>

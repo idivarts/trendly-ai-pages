@@ -33,7 +33,7 @@ export default async function BlogPost({ params }: { params: Promise<{ slug: str
     return (
         <Container>
             <Section size="small">
-                <Link href="/blog" style={{ color: 'var(--primary)', marginBottom: '1rem', display: 'inline-block' }}>
+                <Link href="/blogs" style={{ color: 'var(--primary)', marginBottom: '1rem', display: 'inline-block' }}>
                     ← Back to Blog
                 </Link>
                 <h1 style={{ fontSize: '3rem', marginBottom: '1rem' }}>{post.meta.title}</h1>

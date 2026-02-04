@@ -13,8 +13,8 @@ export default function Header() {
                     </Link>
                     <div className={styles.links}>
                         <Link href="/" className={styles.link}>Home</Link>
-                        <Link href="/blog" className={styles.link}>Blog</Link>
-                        <Link href="/about" className={styles.link}>About</Link>
+                        <Link href="/blogs" className={styles.link}>Blog</Link>
+                        <Link href="/about-us" className={styles.link}>About</Link>
                         <Button href="/contact" variant="primary">Get Started</Button>
                     </div>
                 </nav>

@@ -1,37 +1,40 @@
 import Link from 'next/link';
-import { ReactNode } from 'react';
+import { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'react';
 import styles from './Button.module.css';
 
-interface ButtonProps {
+type ButtonTypeProps = ButtonHTMLAttributes<HTMLButtonElement> & {
+    href?: undefined;
+};
+
+type AnchorTypeProps = AnchorHTMLAttributes<HTMLAnchorElement> & {
+    href: string;
+};
+
+type ButtonProps = (ButtonTypeProps | AnchorTypeProps) & {
     children: ReactNode;
-    href?: string;
     variant?: 'primary' | 'secondary' | 'outline';
     className?: string;
-    onClick?: () => void;
-    type?: 'button' | 'submit' | 'reset';
-}
+};
 
 export default function Button({
     children,
-    href,
     variant = 'primary',
     className = '',
-    onClick,
-    type = 'button'
+    ...props
 }: ButtonProps) {
     const variantClass = styles[variant];
     const combinedClassName = `${styles.button} ${variantClass} ${className}`;
 
-    if (href) {
+    if (props.href) {
         return (
-            <Link href={href} className={combinedClassName}>
+            <Link {...(props as AnchorTypeProps)} className={combinedClassName}>
                 {children}
             </Link>
         );
     }
 
     return (
-        <button type={type} className={combinedClassName} onClick={onClick}>
+        <button {...(props as ButtonTypeProps)} className={combinedClassName}>
             {children}
         </button>
     );
