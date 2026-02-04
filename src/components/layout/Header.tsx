@@ -1,0 +1,24 @@
+import Link from 'next/link';
+import Button from '../ui/Button';
+import Container from '../ui/Container';
+import styles from './Header.module.css';
+
+export default function Header() {
+    return (
+        <header className={styles.header}>
+            <Container>
+                <nav className={styles.nav}>
+                    <Link href="/" className={styles.logo}>
+                        Trendly AI
+                    </Link>
+                    <div className={styles.links}>
+                        <Link href="/" className={styles.link}>Home</Link>
+                        <Link href="/blog" className={styles.link}>Blog</Link>
+                        <Link href="/about" className={styles.link}>About</Link>
+                        <Button href="/contact" variant="primary">Get Started</Button>
+                    </div>
+                </nav>
+            </Container>
+        </header>
+    );
+}
