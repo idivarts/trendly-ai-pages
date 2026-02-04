@@ -26,36 +26,39 @@ export default function Home() {
 
         <Container>
           <div style={{ maxWidth: '900px', margin: '0 auto', textAlign: 'center' }}>
-            <ScrollReveal direction="down" delay={0.1}>
-              <div style={{ marginBottom: '1.5rem', display: 'inline-block', padding: '0.5rem 1rem', borderRadius: '2rem', background: 'rgba(99, 102, 241, 0.1)', border: '1px solid rgba(99, 102, 241, 0.2)', color: 'var(--primary)', fontWeight: 600, fontSize: '0.9rem' }}>
-                ✨ The #1 Platform for Micro-Influencers
-              </div>
-            </ScrollReveal>
+            <motion.div
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.215, 0.61, 0.355, 1] }}
+              style={{ marginBottom: '1.5rem', display: 'inline-block', padding: '0.5rem 1rem', borderRadius: '2rem', background: 'rgba(99, 102, 241, 0.1)', border: '1px solid rgba(99, 102, 241, 0.2)', color: 'var(--primary)', fontWeight: 600, fontSize: '0.9rem' }}
+            >
+              ✨ The #1 Platform for Micro-Influencers
+            </motion.div>
 
-            <div style={{ minHeight: '180px', marginBottom: '2rem' }}> {/* Container to prevent layout shift */}
+            <div style={{ minHeight: '180px', marginBottom: '1rem' }}>
               <h1 className="gradient-text" style={{ fontSize: 'clamp(3.5rem, 7vw, 6rem)', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-0.03em' }}>
                 <motion.span
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.1 }}
+                  transition={{ duration: 0.8, delay: 0.2, ease: [0.215, 0.61, 0.355, 1] }}
                   style={{ display: 'inline-block' }}
                 >
                   Find Powerful
                 </motion.span>
                 <br />
                 <motion.span
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.4 }}
+                  transition={{ duration: 0.8, delay: 0.4, ease: [0.215, 0.61, 0.355, 1] }}
                   style={{ display: 'inline-block' }}
                 >
                   Micro Influencers
                 </motion.span>
                 <br />
                 <motion.span
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.7 }}
+                  transition={{ duration: 0.8, delay: 0.6, ease: [0.215, 0.61, 0.355, 1] }}
                   style={{ display: 'inline-block' }}
                 >
                   to Grow Your Brand.
@@ -63,22 +66,28 @@ export default function Home() {
               </h1>
             </div>
 
-            <ScrollReveal delay={3.5}>
-              <p style={{ fontSize: '1.25rem', color: 'var(--muted-foreground)', marginBottom: '3rem', maxWidth: '600px', margin: '0 auto 3rem', lineHeight: 1.6 }}>
-                Trendly is a one-stop solution for your next influencer marketing campaign. Register your brand today and start finding the right influencers.
-              </p>
-            </ScrollReveal>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.9, ease: [0.215, 0.61, 0.355, 1] }}
+              style={{ fontSize: '1.25rem', color: 'var(--muted-foreground)', marginBottom: '3rem', maxWidth: '600px', margin: '0 auto 3rem', lineHeight: 1.6 }}
+            >
+              Trendly is a one-stop solution for your next influencer marketing campaign. Register your brand today and start finding the right influencers.
+            </motion.p>
 
-            <ScrollReveal delay={3.7}>
-              <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Button href="/contact" variant="primary" style={{ padding: '1rem 2rem', fontSize: '1.1rem', borderRadius: '2rem' }}>Start Free Trial</Button>
-                </motion.div>
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                  <Button href="/about-us" variant="outline" style={{ padding: '1rem 2rem', fontSize: '1.1rem', borderRadius: '2rem' }}>How it Works</Button>
-                </motion.div>
-              </div>
-            </ScrollReveal>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 1.1, ease: [0.215, 0.61, 0.355, 1] }}
+              style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}
+            >
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Button href="/contact" variant="primary" style={{ padding: '1rem 2rem', fontSize: '1.1rem', borderRadius: '2rem' }}>Start Free Trial</Button>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Button href="/about-us" variant="outline" style={{ padding: '1rem 2rem', fontSize: '1.1rem', borderRadius: '2rem' }}>How it Works</Button>
+              </motion.div>
+            </motion.div>
           </div>
         </Container>
       </Section>
