@@ -4,7 +4,10 @@ import Button from '@/components/ui/Button';
 import Container from '@/components/ui/Container';
 import { ScrollReveal } from '@/components/ui/ScrollReveal';
 import Section from '@/components/ui/Section';
+import { SpotlightCard } from '@/components/ui/SpotlightCard';
+import { TextScramble } from '@/components/ui/TextScramble';
 import { motion } from 'framer-motion';
+import style from 'styled-jsx/style';
 
 export default function Home() {
   return (
@@ -31,19 +34,29 @@ export default function Home() {
               </div>
             </ScrollReveal>
 
-            <ScrollReveal delay={0.2}>
-              <h1 className="gradient-text" style={{ fontSize: 'clamp(3.5rem, 7vw, 6rem)', fontWeight: 800, lineHeight: 1.05, marginBottom: '2rem', letterSpacing: '-0.03em' }}>
-                Find Powerful <br /> Micro Influencers <br /> to Grow Your Brand.
+            <div style={{ minHeight: '180px', marginBottom: '2rem' }}> {/* Container to prevent layout shift */}
+              <h1 className="gradient-text" style={{ fontSize: 'clamp(3.5rem, 7vw, 6rem)', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-0.03em' }}>
+                <TextScramble delay={0.2} speed={0.4}>
+                  Find Powerful
+                </TextScramble>
+                <br />
+                <TextScramble delay={1.5} speed={0.4}>
+                  Micro Influencers
+                </TextScramble>
+                <br />
+                <TextScramble delay={2.8} speed={0.4}>
+                  to Grow Your Brand.
+                </TextScramble>
               </h1>
-            </ScrollReveal>
+            </div>
 
-            <ScrollReveal delay={0.4}>
+            <ScrollReveal delay={3.5}>
               <p style={{ fontSize: '1.25rem', color: 'var(--muted-foreground)', marginBottom: '3rem', maxWidth: '600px', margin: '0 auto 3rem', lineHeight: 1.6 }}>
                 Trendly is a one-stop solution for your next influencer marketing campaign. Register your brand today and start finding the right influencers.
               </p>
             </ScrollReveal>
 
-            <ScrollReveal delay={0.6}>
+            <ScrollReveal delay={3.7}>
               <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
                 <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button href="/contact" variant="primary" style={{ padding: '1rem 2rem', fontSize: '1.1rem', borderRadius: '2rem' }}>Start Free Trial</Button>
@@ -58,6 +71,7 @@ export default function Home() {
       </Section>
 
       {/* Stats / Social Proof */}
+      {/* Kept simplistic to balance the animations elsewhere. Could add marquee later if requested. */}
       <Section size="small" style={{ borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)', background: 'var(--muted)' }}>
         <Container>
           <div style={{ display: 'flex', justifyContent: 'space-around', flexWrap: 'wrap', gap: '2rem', textAlign: 'center' }}>
@@ -107,39 +121,71 @@ export default function Home() {
         </Container>
       </Section>
 
-      {/* How it Works */}
-      <Section size="large">
+      {/* How it Works - Sticky Stacking Cards */}
+      <Section size="large" style={{ position: 'relative' }}>
+        {/* Background decoration line */}
+        <div style={{ position: 'absolute', top: 0, left: '50%', width: '1px', height: '100%', background: 'linear-gradient(to bottom, transparent, var(--primary), transparent)', opacity: 0.2, zIndex: 0 }} />
+
         <Container>
           <ScrollReveal width="100%">
-            <div style={{ textAlign: 'center', marginBottom: '4rem' }}>
+            <div style={{ textAlign: 'center', marginBottom: '6rem', position: 'relative', zIndex: 1 }}>
               <h2 style={{ fontSize: '3rem', marginBottom: '1rem' }}>How It Works?</h2>
               <p style={{ fontSize: '1.25rem', color: 'var(--muted-foreground)' }}>Launch your campaign in 4 simple steps.</p>
             </div>
           </ScrollReveal>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '2rem' }}>
+
+          <div style={{ position: 'relative', zIndex: 1 }}>
             {[
-              { title: '1. Search', desc: 'Search Creators in your niche using our advanced discovery tool.' },
-              { title: '2. Invite', desc: 'Create a campaign and invite influencers. We reach out on your behalf.' },
-              { title: '3. Create', desc: 'Creators accept quotations and post content on social media.' },
-              { title: '4. Pay', desc: 'Pay only after delivery is confirmed and live.' }
+              { title: '1. Search', desc: 'Search Creators in your niche using our advanced discovery tool.', color: 'var(--background)' },
+              { title: '2. Invite', desc: 'Create a campaign and invite influencers. We reach out on your behalf.', color: 'var(--muted)' },
+              { title: '3. Create', desc: 'Creators accept quotations and post content on social media.', color: 'var(--background)' },
+              { title: '4. Pay', desc: 'Pay only after delivery is confirmed and live.', color: 'var(--muted)' }
             ].map((step, i) => (
-              <ScrollReveal key={i} delay={i * 0.1} width="100%">
+              <div
+                key={i}
+                style={{
+                  position: 'sticky',
+                  top: `calc(15vh + ${i * 20}px)`, // Slight offset for stacking effect
+                  marginBottom: '10vh', // Spacing for scrolling
+                  display: 'flex',
+                  justifyContent: 'center'
+                }}
+              >
                 <motion.div
-                  whileHover={{ y: -10, boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}
-                  className="glass"
-                  style={{ padding: '2rem', borderRadius: 'var(--radius)', position: 'relative', overflow: 'hidden', height: '100%', transition: 'box-shadow 0.3s' }}
+                  initial={{ y: 50, opacity: 0 }}
+                  whileInView={{ y: 0, opacity: 1 }}
+                  viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
+                  transition={{ duration: 0.5 }}
+                  style={{
+                    width: '100%',
+                    maxWidth: '600px',
+                    padding: '3rem',
+                    borderRadius: '2rem',
+                    background: step.color, // Alternating backgrounds for contrast
+                    border: '1px solid var(--border)',
+                    boxShadow: '0 10px 40px -10px rgba(0,0,0,0.1)',
+                    textAlign: 'center',
+                    position: 'relative',
+                    overflow: 'hidden'
+                  }}
                 >
-                  <div style={{ fontSize: '4rem', fontWeight: 800, color: 'var(--primary)', opacity: 0.1, position: 'absolute', top: -10, right: 10 }}>{i + 1}</div>
-                  <h3 style={{ fontSize: '1.5rem', marginBottom: '1rem' }}>{step.title}</h3>
-                  <p style={{ color: 'var(--muted-foreground)' }}>{step.desc}</p>
+                  {/* Giant Number Background */}
+                  <div style={{ fontSize: '12rem', fontWeight: 900, color: 'var(--foreground)', opacity: 0.03, position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', zIndex: 0, pointerEvents: 'none' }}>
+                    {i + 1}
+                  </div>
+
+                  <div style={{ position: 'relative', zIndex: 2 }}>
+                    <h3 style={{ fontSize: '2rem', marginBottom: '1.5rem', color: 'var(--primary)' }}>{step.title}</h3>
+                    <p style={{ fontSize: '1.2rem', lineHeight: 1.6, color: 'var(--muted-foreground)' }}>{step.desc}</p>
+                  </div>
                 </motion.div>
-              </ScrollReveal>
+              </div>
             ))}
           </div>
         </Container>
       </Section>
 
-      {/* Features - Bento Grid Style */}
+      {/* Features - Bento Grid with Spotlight */}
       <Section style={{ background: 'var(--muted)' }}>
         <Container>
           <ScrollReveal width="100%">
@@ -149,24 +195,24 @@ export default function Home() {
             </div>
           </ScrollReveal>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem', gridAutoRows: 'minmax(200px, auto)' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '1.5rem', gridAutoRows: 'minmax(250px, auto)' }}>
 
             {/* Large Card */}
             <div style={{ gridColumn: 'span 2' }}>
-              <ScrollReveal delay={0.1} width="100%" style={{ height: '100%' }}>
-                <motion.div whileHover={{ scale: 1.02 }} className="glass" style={{ padding: '2.5rem', borderRadius: 'var(--radius)', background: 'var(--background)', height: '100%' }}>
+              <SpotlightCard className="rounded-[var(--radius)] bg-[var(--background)] h-full">
+                <div style={{ padding: '2.5rem', height: '100%' }}>
                   <h3 style={{ fontSize: '2rem', marginBottom: '1rem' }} className="gradient-text">Advanced Discovery Filters</h3>
                   <p style={{ fontSize: '1.1rem', color: 'var(--muted-foreground)', maxWidth: '500px' }}>
                     Find the right influencers faster with data-driven insights. Filter by Demography, Content Niche, Average Views, and Engagement Rate.
                   </p>
-                </motion.div>
-              </ScrollReveal>
+                </div>
+              </SpotlightCard>
             </div>
 
             {/* Tall Card */}
             <div style={{ gridRow: 'span 2' }}>
-              <ScrollReveal delay={0.2} width="100%" style={{ height: '100%' }}>
-                <motion.div whileHover={{ scale: 1.02 }} className="glass" style={{ padding: '2.5rem', borderRadius: 'var(--radius)', background: 'var(--primary)', color: 'white', height: '100%' }}>
+              <SpotlightCard className="rounded-[var(--radius)] bg-[var(--primary)] h-full" spotlightColor="rgba(255,255,255,0.3)">
+                <div style={{ padding: '2.5rem', height: '100%', color: 'white' }}>
                   <h3 style={{ fontSize: '2rem', marginBottom: '1rem' }}>Campaign Management</h3>
                   <p style={{ fontSize: '1.1rem', opacity: 0.9, marginBottom: '2rem' }}>
                     Post your requirement once and let it reach the right influencers instantly.
@@ -176,28 +222,28 @@ export default function Home() {
                     <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>✓ Manage Quotations</li>
                     <li style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>✓ Easy Shortlisting</li>
                   </ul>
-                </motion.div>
-              </ScrollReveal>
+                </div>
+              </SpotlightCard>
             </div>
 
             {/* Small Card */}
             <div>
-              <ScrollReveal delay={0.3} width="100%" style={{ height: '100%' }}>
-                <motion.div whileHover={{ scale: 1.02 }} className="glass" style={{ padding: '2rem', borderRadius: 'var(--radius)', background: 'var(--background)', height: '100%' }}>
+              <SpotlightCard className="rounded-[var(--radius)] bg-[var(--background)] h-full">
+                <div style={{ padding: '2rem', height: '100%' }}>
                   <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>In-App Chat</h3>
                   <p style={{ color: 'var(--muted-foreground)' }}>Streamlined communication directly with creators.</p>
-                </motion.div>
-              </ScrollReveal>
+                </div>
+              </SpotlightCard>
             </div>
 
             {/* Small Card */}
             <div>
-              <ScrollReveal delay={0.4} width="100%" style={{ height: '100%' }}>
-                <motion.div whileHover={{ scale: 1.02 }} className="glass" style={{ padding: '2rem', borderRadius: 'var(--radius)', background: 'var(--background)', height: '100%' }}>
+              <SpotlightCard className="rounded-[var(--radius)] bg-[var(--background)] h-full">
+                <div style={{ padding: '2rem', height: '100%' }}>
                   <h3 style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>Secure Payments</h3>
                   <p style={{ color: 'var(--muted-foreground)' }}>Funds are released only after work is delivered.</p>
-                </motion.div>
-              </ScrollReveal>
+                </div>
+              </SpotlightCard>
             </div>
 
           </div>
@@ -260,10 +306,14 @@ export default function Home() {
       {/* CTA */}
       <Section size="large" style={{ textAlign: 'center' }}>
         <Container>
-          <ScrollReveal width="100%">
-            <h2 className="gradient-text" style={{ fontSize: 'clamp(3rem, 5vw, 4rem)', marginBottom: '2rem' }}>Ready to go viral?</h2>
-          </ScrollReveal>
-          <ScrollReveal delay={0.2} width="100%">
+          {/* Text Scramble Reprise for Footer */}
+          <div style={{ marginBottom: '2rem' }}>
+            <h2 className="gradient-text" style={{ fontSize: 'clamp(3rem, 5vw, 4rem)' }}>
+              <TextScramble delay={0.2} speed={0.5}>Ready to go viral?</TextScramble>
+            </h2>
+          </div>
+
+          <ScrollReveal delay={0.4} width="100%">
             <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
               <Button href="/contact" variant="primary" style={{ padding: '1.5rem 3rem', fontSize: '1.25rem', borderRadius: '3rem' }}>Get Started Now</Button>
             </motion.div>
